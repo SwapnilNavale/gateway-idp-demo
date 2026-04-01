@@ -1,0 +1,27 @@
+{
+  "version": 3,
+  "port": 9080,
+  "endpoints": [
+    {
+      "endpoint": "/billing/{cust}",
+      "method": "GET",
+      "backend": [
+        {
+          "host": ["http://localhost:7080"],
+          "url_pattern": "/billing/{cust}"
+        }
+      ],
+      "extra_config": {
+        "auth/validator": {
+          "alg": "RS256",
+          "jwk_url": "http://localhost:8080/realms/demo-realm/protocol/openid-connect/certs",
+          "issuer": "http://localhost:8080/realms/demo-realm",
+          "audience": ["account"],
+          "disable_jwk_security": true,
+          "operation_debug": true,
+          "leeway": "60s"
+        }
+      }
+    }
+  ]
+}

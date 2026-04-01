@@ -1,0 +1,75 @@
+{
+"version": 3,
+  "port": 9443,
+  "client_tls": {
+    "allow_insecure_connections": true
+  },
+  "tls": {
+    "public_key": "/Users/swapnilnavale/keycloak/keycloak-26.5.6/cert.pem",
+    "private_key": "/Users/swapnilnavale/keycloak/keycloak-26.5.6/key.pem"
+  },
+  "extra_config": {
+    "telemetry/logging": {
+      "level": "DEBUG",
+      "prefix": "[KRAKEND]",
+      "syslog": false,
+      "stdout": true
+    }
+  },
+  "endpoints": [
+    {
+      "endpoint": "/api/v1/billing/{cust}",
+      "method": "GET",
+      "backend": [
+        {
+          "host": ["https://localhost:7080"],
+          "url_pattern": "/billing/{cust}",
+          "extra_config": {
+            "backend/http": {
+              "tls": {
+                "allow_insecure_connections": true
+              }
+            }
+          }
+        }
+      ],
+      "input_headers": [
+        "X-SAML-User",
+        "Content-Type",
+        "Authorization"
+      ],
+      "extra_config": {
+        "auth/validator": {
+          "alg": "RS256",
+          "jwk_url": "https://localhost:8443/realms/demo-realm/protocol/openid-connect/certs",
+          "disable_jwk_security": true, 
+          "issuer": "https://localhost:8443/realms/demo-realm",
+          "roles_key": "app_roles",
+          "roles": ["billing-admin"],
+          "audience": ["krakend-billing-api"],
+          "propagate_claims": [
+              ["client_id", "X-SAML-User"],
+              ["preferred_username", "X-SAML-User"]
+          ]
+        }
+      }
+    },
+    {
+      "endpoint": "/api/v1/mcp",
+      "method": "POST",
+      "backend": [
+        {
+          "host": ["https://localhost:8082"],
+          "url_pattern": "/sse" 
+        }
+      ],
+      "extra_config": {
+        "auth/validator": {
+          "alg": "RS256",
+          "jwk_url": "https://localhost:8443/realms/demo-realm/protocol/openid-connect/certs",
+          "issuer": "https://localhost:8443/realms/demo-realm"
+        }
+      }
+    }
+  ]
+}

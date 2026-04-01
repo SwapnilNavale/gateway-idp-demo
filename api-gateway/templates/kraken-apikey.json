@@ -1,0 +1,27 @@
+{
+  "version": 3,
+  "port": 9080,
+  "endpoints": [
+    {
+      "endpoint": "/billing/{cust}",
+      "method": "GET",
+      "backend": [
+        {
+          "host": ["http://localhost:7080"],
+          "url_pattern": "/billing/{cust}"
+        }
+      ],
+      "extra_config": {
+        "auth/api-keys": {
+          "keys": [
+            {
+              "role": "admin",
+              "key": "my-super-secret-api-key-123"
+            }
+          ],
+          "header": "X-API-KEY"
+        }
+      }
+    }
+  ]
+}

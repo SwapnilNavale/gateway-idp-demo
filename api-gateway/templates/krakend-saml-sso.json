@@ -1,0 +1,19 @@
+{
+  "version": 3,
+  "port": 9443,
+  "endpoints": [
+    {
+      "endpoint": "/billing/{cust}",
+      "backend": [
+        {
+          "host": ["http://localhost:7080"],
+          "url_pattern": "/billing/{cust}"
+        }
+      ],
+      "input_headers": [
+        "X-SAML-User",
+        "Content-Type"
+      ]
+    }
+  ]
+}

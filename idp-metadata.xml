@@ -1,0 +1,25 @@
+<md:EntityDescriptor xmlns="urn:oasis:names:tc:SAML:2.0:metadata" xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata" xmlns:saml="urn:oasis:names:tc:SAML:2.0:assertion" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" entityID="http://localhost:8080/realms/demo-realm">
+<md:IDPSSODescriptor WantAuthnRequestsSigned="true" protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol">
+<md:KeyDescriptor use="signing">
+<ds:KeyInfo>
+<ds:KeyName>txfGdDF45Qv75pVHH8MORZsS53i2UrqJoXJXwVZgZhI</ds:KeyName>
+<ds:X509Data>
+<ds:X509Certificate>MIICozCCAYsCBgGdFcvDHTANBgkqhkiG9w0BAQsFADAVMRMwEQYDVQQDDApkZW1vLXJlYWxtMB4XDTI2MDMyMjEzNDQyOFoXDTM2MDMyMjEzNDYwOFowFTETMBEGA1UEAwwKZGVtby1yZWFsbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMusCD+9DoM1X+GgBYLF1PcpvoHTnfk9QwXEe1UKjHNBNmcRBwcqBt++/QQY9BgHdle6L5iMZZKs0DZxc0NtowQMZoGtf9cQsChYuEn5Ptsk4XXmugoBrGssHqfJNRPAqNiHJt5MGr6mXaJyIgmVzSr9cTJUy8K8j1i9LIyKeKD2hsbKI+m0CvtRz+/LkUE8CObSkCW2YyOc2Z3/SLCylkMHvqr5SQ1ozjRmZLNbYaGlG8FrFLCWzE8raCr0fdRLk0SHHC2beZQ9cbjDsw2838uKvhc6U001/KUBwGO4Ksv7QNO64rr2eTz9QbwML765/JefKb27PEr/4cgENB3KkrsCAwEAATANBgkqhkiG9w0BAQsFAAOCAQEASX0jTZHh5bwymLua4hkSpHL4Rr18y8BC9VK8b4N5O2VfTi2zutpjeAzbcHcAyqVwxcnXyH0frswmEhL0Z3aRaQrxy7GvzHv3ggxSkVmwb82cZ+4OpAV2moQrkSqWGqIcXEHFWFTf7UYsJ6hptaKYfrYElff6XElPIQhAxC5OiHq28v/7jw2W3GAagC8RCx+bQBNUpJ7v9UUttGJJh6c149i9i/Qri/0PLCPutVzp1APeeH6CyLZJ+fLSSnM/zGHz4jKpNnCby406Mu8qvfElyWfA3f20ZS5PTnHc3+k1E+aV9qWfyyafTi6wfbkSvkS826qvazwmVDXBIGKR4L0wEQ==</ds:X509Certificate>
+</ds:X509Data>
+</ds:KeyInfo>
+</md:KeyDescriptor>
+<md:ArtifactResolutionService Binding="urn:oasis:names:tc:SAML:2.0:bindings:SOAP" Location="http://localhost:8080/realms/demo-realm/protocol/saml/resolve" index="0"/>
+<md:SingleLogoutService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST" Location="http://localhost:8080/realms/demo-realm/protocol/saml"/>
+<md:SingleLogoutService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect" Location="http://localhost:8080/realms/demo-realm/protocol/saml"/>
+<md:SingleLogoutService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Artifact" Location="http://localhost:8080/realms/demo-realm/protocol/saml"/>
+<md:SingleLogoutService Binding="urn:oasis:names:tc:SAML:2.0:bindings:SOAP" Location="http://localhost:8080/realms/demo-realm/protocol/saml"/>
+<md:NameIDFormat>urn:oasis:names:tc:SAML:2.0:nameid-format:persistent</md:NameIDFormat>
+<md:NameIDFormat>urn:oasis:names:tc:SAML:2.0:nameid-format:transient</md:NameIDFormat>
+<md:NameIDFormat>urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified</md:NameIDFormat>
+<md:NameIDFormat>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress</md:NameIDFormat>
+<md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST" Location="http://localhost:8080/realms/demo-realm/protocol/saml"/>
+<md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect" Location="http://localhost:8080/realms/demo-realm/protocol/saml"/>
+<md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:SOAP" Location="http://localhost:8080/realms/demo-realm/protocol/saml"/>
+<md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Artifact" Location="http://localhost:8080/realms/demo-realm/protocol/saml"/>
+</md:IDPSSODescriptor>
+</md:EntityDescriptor>

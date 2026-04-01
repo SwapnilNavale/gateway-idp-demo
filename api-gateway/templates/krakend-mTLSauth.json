@@ -1,0 +1,18 @@
+{
+  "version": 3,
+  "port": 9443,
+  "tls": {
+    "public_key": "/Users/swapnilnavale/Desktop/root/gateway-idp-demo/server.crt",
+    "private_key": "/Users/swapnilnavale/Desktop/root/gateway-idp-demo/server.key",
+    "enable_mtls": true,
+    "ca_certs": [
+      "/Users/swapnilnavale/Desktop/root/gateway-idp-demo/rootCA.crt"
+    ]
+  },
+  "endpoints": [
+    {
+      "endpoint": "/billing/{cust}",
+      "backend": [{ "host": ["http://localhost:7080"], "url_pattern": "/billing/{cust}" }]
+    }
+  ]
+}

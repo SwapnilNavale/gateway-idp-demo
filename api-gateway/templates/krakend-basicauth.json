@@ -1,0 +1,23 @@
+{
+  "version": 3,
+  "port": 9080,
+  "endpoints": [
+    {
+      "endpoint": "/billing/{cust}",
+      "method": "GET",
+      "backend": [
+        {
+          "host": ["http://localhost:7080"],
+          "url_pattern": "/billing/{cust}"
+        }
+      ],
+      "extra_config": {
+        "auth/basic": {
+          "htpasswd": [
+            "admin:$apr1$9p2f0v6z$M1R/9/rR6W2vV1vV1vV1v1" 
+          ]
+        }
+      }
+    }
+  ]
+}
